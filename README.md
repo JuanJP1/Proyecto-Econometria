@@ -1,1 +1,1 @@
-# Proyecto-Econometr-a
+# Proyecto-Econometría
