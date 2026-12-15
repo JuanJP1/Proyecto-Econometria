@@ -1,22 +1,20 @@
-# [Título del proyecto]
+# Conocimientos financieros y ahorro formal entre personas ocupadas en México: diferencias entre mujeres y hombres. 
 
 **Econometría I — Facultad de Ciencias, UNAM · Semestre 2027-I**
 
-**Equipo:** [nombre 1], [nombre 2], [nombre 3]
+**Equipo:** Carlos Eduardo Mendoza Naveda, [nombre 2]
 
 ---
 
 ## Pregunta empírica
 
-> [Una pregunta, no un tema. Debe poder contestarse con los datos que se listan
-> abajo. Ejemplo: «¿Reduce la asistencia a preescolar la probabilidad de repetir
-> primer año de primaria?», no «educación temprana en México».]
+> Entre las personas adultas ocupadas, ¿difiere entre mujeres y hombres la relación entre conocimientos financieros y la probabilidad de haber ahorrado, al comparar personas con características socioeconómicas similares?
 
 ## Datos
 
 | | |
 |---|---|
-| Fuente | [encuesta, institución, artículo; con liga] |
+| Fuente | [Encuesta Nacional de Inclusión Financiera (ENIF) 2024, Comisión Nacional Bancaria y de Valores (CNBV) y el Instituto Nacional de Estadística y Geografía (INEGI) , https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos] |
 | Archivo | `datos/[archivo]` |
 | Unidad de observación | [individuo / empresa / municipio-año] |
 | N | [número] |
