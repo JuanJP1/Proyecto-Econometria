@@ -16,7 +16,7 @@
 |---|---|
 | Fuente | [Encuesta Nacional de Inclusión Financiera (ENIF) 2024, Comisión Nacional Bancaria y de Valores (CNBV) y el Instituto Nacional de Estadística y Geografía (INEGI) , https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos] |
 | Archivo | `datos/[archivo]` |
-| Unidad de observación | [individuo / empresa / municipio-año] |
+| Unidad de observación | [Persona ocupada mayor de edad / INEGI y CNBV / municipio-año] |
 | N | [número] |
 | Periodo | [años] |
 
