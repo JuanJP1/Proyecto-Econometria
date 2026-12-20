@@ -15,17 +15,34 @@
 | | |
 |---|---|
 | Fuente | [Encuesta Nacional de Inclusión Financiera (ENIF) 2024, Comisión Nacional Bancaria y de Valores (CNBV) y el Instituto Nacional de Estadística y Geografía (INEGI) , https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos] |
-| Archivo | `datos/[archivo]` |
-| Unidad de observación | [Persona ocupada mayor de edad / INEGI y CNBV / municipio-año] |
-| N | [número] |
-| Periodo | [años] |
+| Archivo | `(https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos)` |
+| Unidad de observación | [Persona ocupada mayor de edad / INEGI y CNBV / ] |
+| N | 13502 observaciones |
+| Periodo |2024-06-24	a 2024-08-16 Levantamiento y 2025-03-13 Publicación de resultados |
+
 
 | Variable | Significado | Unidades |
 |---|---|---|
-| | | |
+| `Y` | Ahorro formal desde junio de 2023 hasta la entrevista | 0 = No, 1 = Sí |
+| `mujer` | Sexo de la persona entrevistada | 0 = Hombre, 1 = Mujer |
+| `puntaje_CF` | Puntaje de conocimientos financieros | Número de respuestas correctas (0–5) |
+| `conoce_inflacion` | Conocimiento del concepto de inflación | 0 = Incorrecto, 1 = Correcto |
+| `conoce_riesgo` | Conocimiento de la relación riesgo-rendimiento | 0 = Incorrecto, 1 = Correcto |
+| `conoce_diversificacion` | Conocimiento del principio de diversificación | 0 = Incorrecto, 1 = Correcto |
+| `interes_sin_calculo` | Comprensión del concepto de interés | 0 = Incorrecto, 1 = Correcto |
+| `interes_con_calculo` | Capacidad de calcular el interés simple | 0 = Incorrecto, 1 = Correcto |
+| `compra_responsable` | Consideración de la capacidad de pago antes de realizar una compra | Ordinal: 0 = Nunca, 1 = Algunas veces, 2 = Siempre |
+| `orientacion_futuro` | Actitud hacia la planificación futura | Ordinal: 0 = Baja, 1 = Intermedia, 2 = Alta |
+| `edad` | Edad de la persona entrevistada | Años cumplidos |
+| `edad2` | Edad elevada al cuadrado | Años² |
+| `escolaridad` | Nivel de escolaridad | Categórica (12 niveles) |
+| `posicion_ocupacional` | Posición de la persona dentro de su actividad económica | Categórica (6 categorías) |
+| `ingreso_mensual` | Ingreso laboral mensual | Pesos mexicanos |
+| `ingreso_miles` | Ingreso laboral mensual expresado en miles de pesos | Miles de pesos mexicanos |
+| `log_ingreso` | Logaritmo natural de uno más el ingreso laboral mensual | Escala logarítmica |
+| `localidad` | Tamaño poblacional de la localidad de residencia | Categórica (4 categorías) |
+| `region_geografica` | Región geográfica de residencia | Categórica (6 regiones) |
 
-Si los datos no se pueden versionar por tamaño o licencia, `codigo/descargar_datos.py`
-debe obtenerlos y el README debe decir cómo.
 
 ## Modelo y estimador
 
@@ -41,6 +58,70 @@ debe obtenerlos y el README debe decir cómo.
 > Si el trabajo es descriptivo, decirlo aquí explícitamente y evitar lenguaje causal
 > en el resto del documento. Un trabajo descriptivo honesto vale más que uno causal
 > sin identificación.]
+
+El proyecto tiene un enfoque de asociación condicional mediante modelos
+de respuesta binaria. Se busca comparar la relación entre los conocimientos
+financieros y la probabilidad de ahorro formal entre hombres y mujeres,
+controlando por características socioeconómicas observadas.
+
+La selección de variables explicativas se fundamenta en mecanismos
+económicos y sociales representados mediante un grafo acíclico
+dirigido (DAG). Se evaluará la robustez de los resultados mediante
+distintas especificaciones y la comparación de efectos marginales.
+
+Dada la información de la ENIF no es posible 
+descartar satisfactoriamente la causalidad inversa, la presencia
+de factores no observados ni establecer precedencia temporal entre
+los conocimientos financieros y el ahorro.
+
+Para construir el DAG, renombraremos las variables y analizaremos los posibles efectos 
+causales. 
+
+| Símbolo | Variable | Función |
+|---|---|---|
+| CF | Conocimientos financieros | Explicativa principal |
+| Y | Ahorro formal | Dependiente |
+| M | Sexo | Variable Interés |
+| Z | Características socioeconómicas | Posibles confusores |
+| U | Factores no observados | Posibles fuentes de endogeneidad |
+
+Nuestra hipótesis inicial es:  CF -> Y 
+
+
+### Grafo acíclico dirigido (DAG)
+
+```mermaid
+flowchart TD
+    M["Sexo"] --> CF0
+    M --> Y
+
+    Z["Edad, escolaridad, localidad y región"] --> CF0
+    Z --> Y
+
+    L["Condiciones económicas previas"] --> CF0
+    L --> Y
+    L --> L1["Ingreso y ocupación observados"]
+
+    U["Factores no observados"] --> CF0
+    U --> Y
+
+    CF0["Conocimientos financieros previos"] --> Y["Ahorro formal"]
+    CF0 --> CF1["Conocimientos financieros observados"]
+    Y -.-> CF1
+
+    classDef observado fill:#dbeafe,color:#172554,stroke:#2563eb
+    classDef noObservado fill:#fef3c7,color:#78350f,stroke:#d97706
+    class M,Z,Y,CF1,L1 observado
+    class U,CF0,L noObservado
+```
+
+**Nota:** Las flechas representan relaciones causales hipotéticas,
+no relaciones demostradas empíricamente.
+
+Esto porque la escolaridad facilita los conocimientos para las personas y en particular a conocimientos financieros, por ejemplo, en la pregunta sobre interés, es necesario cierto grado de conocimientos en matemáticas. Por otro lado, un mayor grado de escolaridad también influye en las oportunidades económicas. 
+
+2. 
+
 
 ## Resultados principales
 
@@ -87,8 +168,8 @@ adjunta**.
 
 | Integrante | Qué hizo |
 |---|---|
-| [nombre 1] | [p. ej., limpieza de datos, estimación principal, verificación] |
-| [nombre 2] | |
+| Carlos Eduardo Mendoza Naveda | Limpieza de datos y construcción de variables, justificación de variables, revisión de modelo |
+| [nombre 2] | [p. ej., limpieza de datos, estimación principal, verificación] |
 | [nombre 3] | |
 
 ## Referencias
