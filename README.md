@@ -87,6 +87,15 @@ causales.
 
 Nuestra hipótesis inicial es:  CF -> Y 
 
+Y la interacción entre variables es la siguiente:
+
+| Ruta propuesta | Interpretación |
+|---|---|
+| CF <-Z-> Y | Las características socioeconómicas pueden explicar tanto el conocimiento como el ahorro. Por ejemplo, en el caso del ingreso, un nivel mayor de ingreso puede afectar CF al tener una mayor exposición a productos y decisiones financieras y a Y al tener una mayor capacidad económica para ahorrar. Si hablamos de escolaridad, aumenta la obtención de conocimientos, por ejemplo matemáticos que son indispensables en preguntas puntuales como cálculo de intereses que afectan en la variable CF y al mismo tiempo la escolaridad está asociada con oportunidades económicas. |
+| CF <- M -> Y | Pueden existir diferencias en oportunidades financieras entre hombres y mujeres como diferencias en ingresos y autonomía económica. |
+| CF <- U -> Y| Existen posibles factores de confusión no observados. Por mencionar algunas que no se consideran en el modelo: Patrimonio familiar, cargas familiares y de cuidados que afecta tanto al tiempo disponible para adquirir conocimientos y la disponibilidad de ingresos para ahorrar. El networking que impacta tanto en el acceso a información y recomendaciones financieras	como en la familiaridad con mecanismos de ahorro. La confianza en las instituciones financieras	que afecta en l motivación para conocer sus productos	 y la disposición a utilizar instrumentos formales de ahorro. Entre muchas otras que no se consideran en el modelo. |
+| CF -> Y | Hipótesis económica que motiva el proyecto |
+| Y -> CF | La experiencia de ahorro podría contribuir a adquirir conocimientos financieros. Una posible fuente de endogeneidad es la causalidad inversa derivada del aprendizaje mediante la experiencia financiera. Las personas que utilizan instrumentos de ahorro formal pueden adquirir conocimientos sobre intereses, rendimientos y diversificación como consecuencia de su participación en el sistema financiero. Dado que la ENIF 2024 mide los conocimientos financieros al momento de la entrevista y el ahorro durante un periodo anterior, no es posible establecer convincentemente la dirección causal de la relación. Ese será el argumento para justificar exogeneidad en nuestro modelo propuesto. |
 
 ### Grafo acíclico dirigido (DAG)
 
@@ -115,12 +124,6 @@ flowchart TD
     class U,CF0,L noObservado
 ```
 
-**Nota:** Las flechas representan relaciones causales hipotéticas,
-no relaciones demostradas empíricamente.
-
-Esto porque la escolaridad facilita los conocimientos para las personas y en particular a conocimientos financieros, por ejemplo, en la pregunta sobre interés, es necesario cierto grado de conocimientos en matemáticas. Por otro lado, un mayor grado de escolaridad también influye en las oportunidades económicas. 
-
-2. 
 
 
 ## Resultados principales
