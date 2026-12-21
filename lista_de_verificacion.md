@@ -65,15 +65,6 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
       Las probabilidades ajustadas pertenecen a (0,1)
       y la media observada coincide con la media predicha.
 
-| Objeto | Propiedad comprobable |
-|---|---|
-| Variable centrada por grupo | media cero dentro de cada grupo |
-| Residuales de MCO con constante | suman cero; ortogonales a los regresores |
-| Probabilidades ajustadas de logit/probit | dentro de (0, 1) |
-| Matriz de proyección | simétrica e idempotente |
-| Pesos de control sintético | no negativos y suman uno |
-| Descomposición sesgo-varianza | error de prueba = sesgo² + varianza + σ² |
-
 ## 6. Los signos y las magnitudes tienen sentido
 
 - [ ] **Antes de estimar** se anotó qué signo espera la teoría para cada coeficiente
@@ -85,31 +76,17 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 7. El uso de IA está documentado
 
-- [ ] El trabajo declara **en qué se usó** un asistente de IA: escribir código,
-      depurar, redactar, buscar referencias.
-- [ ] **Toda cita bibliográfica fue verificada contra la fuente real.** Los modelos
-      generativos producen referencias inexistentes con formato impecable: autores
-      reales, revista real, título verosímil, año plausible, y el artículo no existe.
-      Hay que abrir cada una.
-- [ ] Ningún resultado numérico proviene de un modelo generativo. Los números salen de
-      correr código sobre datos.
-- [ ] El alumno **puede explicar cada línea** del código que entrega. Si no puede
-      explicarla, no la entrega.
+- [x] Se declara explícitamente el uso de ChatGPT y Gemini
+      y las tareas en las que se utilizaron.
+
+- [x] Las referencias bibliográficas fueron verificadas
+      contra las fuentes originales.
+
+- [ ] Todos los resultados numéricos del documento coinciden
+      con las salidas del código definitivo.
+
+- [ ] Los integrantes pueden explicar el código entregado.
 
 ---
 
-## El criterio de fondo
 
-La pregunta de verificación no es **«¿corrió?»** sino **«¿tiene la propiedad que
-debía tener?»**.
-
-Las cuatro actividades de `02_Depurar` corren sin un solo mensaje de error y las
-cuatro entregan números equivocados. Los cuatro casos de
-`04_Verificar_resultados/Errores_Que_No_Fallan.ipynb` son código correcto, con el error
-en lo que se reporta. Ninguno de los ocho lo señala una herramienta.
-
-**La responsabilidad del resultado es de quien lo firma.** Un asistente de IA es un
-buen programador y no es economista: no sabe qué signo espera la teoría, ni a qué
-nivel se agrupan los errores estándar en este diseño, ni si el control que le pedimos
-es un confusor o un mediador. Eso es lo que se estudia en el resto del curso, y es lo
-que esta unidad pide poner a trabajar.
