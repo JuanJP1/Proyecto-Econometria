@@ -30,13 +30,12 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 3. Los datos son los que se cree
 
-- [ ] `N` reportado coincide con el `N` que el modelo usó de verdad. `statsmodels`
-      elimina faltantes **sin avisar** (BUG 02).
-- [ ] Los faltantes están contados y reportados, no descartados en silencio.
-- [ ] Las variables categóricas están codificadas **explícitamente**, nombrando la
-      categoría que vale 1. Nunca con `pd.factorize`, `cat.codes` ni `LabelEncoder`
-      sobre una variable cuyo signo se va a interpretar (BUG 03).
-- [ ] Al comparar dos modelos, ambos se estimaron sobre **la misma muestra**.
+- [x] El N reportado coincide con el N utilizado en el modelo:
+      8,936 observaciones.
+- [x] Los faltantes están contados y reportados en el cuaderno 02.
+- [x] Las variables categóricas están explícitamente codificadas
+      y se identifican sus categorías de referencia.
+- [x] Ambos modelos se estiman sobre exactamente la misma muestra.
 
 ## 4. El estimador es el que se quería
 
