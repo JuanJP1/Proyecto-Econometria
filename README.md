@@ -8,7 +8,7 @@
 
 ## Pregunta empírica
 
-> Entre las personas adultas ocupadas, ¿difiere entre mujeres y hombres la relación entre conocimientos financieros y la probabilidad de haber ahorrado, al comparar personas con características socioeconómicas similares?
+> Entre las personas adultas ocupadas, ¿difiere entre mujeres y hombres la relación entre conocimientos financieros y la probabilidad de haber ahorrado formalmente, al comparar personas con características socioeconómicas similares?
 
 ## Datos
 
@@ -17,8 +17,8 @@
 | Fuente | [Encuesta Nacional de Inclusión Financiera (ENIF) 2024, Comisión Nacional Bancaria y de Valores (CNBV) y el Instituto Nacional de Estadística y Geografía (INEGI) , https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos] |
 | Archivo | `(https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos)` |
 | Unidad de observación | [Persona ocupada mayor de edad / INEGI y CNBV / ] |
-| N | 13502 observaciones |
-| Periodo |2024-06-24	a 2024-08-16 Levantamiento y 2025-03-13 Publicación de resultados |
+| N | 13502 observaciones (persona entrevistada) y 9,769 personas ocupadas (N efectivo después de filtro) |
+| Periodo |2024-06-24 a 2024-08-16 Levantamiento y 2025-03-13 Publicación de resultados |
 
 
 | Variable | Significado | Unidades |
@@ -64,13 +64,6 @@ Se implementa el uso de errores estandar por conglomerado (clustering), los erro
 
 ## Estrategia de identificación
 
-> [El supuesto que hace creíble la interpretación causal, enunciado de manera que se
-> pueda discutir. Qué lo pondría en duda. Qué evidencia se ofrece a su favor.
->
-> Si el trabajo es descriptivo, decirlo aquí explícitamente y evitar lenguaje causal
-> en el resto del documento. Un trabajo descriptivo honesto vale más que uno causal
-> sin identificación.]
-
 El proyecto tiene un enfoque de asociación condicional mediante modelos
 de respuesta binaria. Se busca comparar la relación entre los conocimientos
 financieros y la probabilidad de ahorro formal entre hombres y mujeres,
@@ -107,7 +100,7 @@ Y la interacción entre variables es la siguiente:
 | CF <- M -> Y | Pueden existir diferencias en oportunidades financieras entre hombres y mujeres como diferencias en ingresos y autonomía económica. |
 | CF <- U -> Y| Existen posibles factores de confusión no observados. Por mencionar algunas que no se consideran en el modelo: Patrimonio familiar, cargas familiares y de cuidados que afecta tanto al tiempo disponible para adquirir conocimientos y la disponibilidad de ingresos para ahorrar. El networking que impacta tanto en el acceso a información y recomendaciones financieras	como en la familiaridad con mecanismos de ahorro. La confianza en las instituciones financieras	que afecta en l motivación para conocer sus productos	 y la disposición a utilizar instrumentos formales de ahorro. Entre muchas otras que no se consideran en el modelo. |
 | CF -> Y | Hipótesis económica que motiva el proyecto |
-| Y -> CF | La experiencia de ahorro podría contribuir a adquirir conocimientos financieros. Una posible fuente de endogeneidad es la causalidad inversa derivada del aprendizaje mediante la experiencia financiera. Las personas que utilizan instrumentos de ahorro formal pueden adquirir conocimientos sobre intereses, rendimientos y diversificación como consecuencia de su participación en el sistema financiero. Dado que la ENIF 2024 mide los conocimientos financieros al momento de la entrevista y el ahorro durante un periodo anterior, no es posible establecer convincentemente la dirección causal de la relación. Ese será el argumento para justificar exogeneidad en nuestro modelo propuesto. |
+| Y -> CF | La experiencia de ahorro podría contribuir a adquirir conocimientos financieros. Una posible fuente de endogeneidad es la causalidad inversa derivada del aprendizaje mediante la experiencia financiera. Las personas que utilizan instrumentos de ahorro formal pueden adquirir conocimientos sobre intereses, rendimientos y diversificación como consecuencia de su participación en el sistema financiero. Dado que la ENIF 2024 mide los conocimientos financieros al momento de la entrevista y el ahorro durante un periodo anterior, no es posible establecer convincentemente la dirección causal de la relación. |
 
 ### Grafo acíclico dirigido (DAG)
 
@@ -144,6 +137,12 @@ flowchart TD
 > margen de error. No una tabla de regresión sin traducir.]
 
 ## Verificación
+
+Se reprodujeron los resultados publicados por el INEGI en las gráficas 2 y 6 del Reporte de resultados de la ENIF 2024. Para garantizar la comparabilidad, se utilizó la población de 18 a 70 años y el factor de expansión individual (`fac_per`).
+
+El porcentaje reconstruido de personas con algún tipo de ahorro formal fue de 29.7692 %, frente al 29.8 % derivado de las cifras publicadas por el INEGI. La diferencia fue de 0.0308 puntos porcentuales.
+
+Adicionalmente, se reprodujeron las proporciones de las cuatro formas de ahorro y la posesión de cuentas formales por sexo. Los ocho indicadores coincidieron dentro de la precisión de redondeo de las cifras oficiales.
 
 Se usaron dos verificaciones (dos implementaciones independientes, identidad matemática comprobada), se contrastó sm.Logit vs sm.GLM, este contraste asegura que la estimación de los coeficientes sea numéricamente estable y no dependa del optimizador, con una tolerancia estricta de $10^{-8}$ y logrando la convergencia de coincidencia. Para el caso de la identidad matemática se verificó el acotamiento de probabilidades, la condicion de primer orden sobre la media así como su diferencia, cumpliendo con las identidades y llegando a una diferencia de 0.
 
@@ -201,8 +200,7 @@ adjunta**.
 | Integrante | Qué hizo |
 |---|---|
 | Carlos Eduardo Mendoza Naveda | Limpieza de datos y construcción de variables, justificación de variables, revisión de modelo |
-| Juan Angel Jarquin Pineda | Implemenentacion de modelos, Análisis de resultados, Verificación |
-| [nombre 3] | |
+| Juan Angel Jarquin Pineda | Implemenentacion de modelos, Análisis de resultados, Verificación | |
 
 ## Referencias
 
