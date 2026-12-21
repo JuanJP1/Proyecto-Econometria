@@ -17,7 +17,7 @@
 | Fuente | [Encuesta Nacional de Inclusión Financiera (ENIF) 2024, Comisión Nacional Bancaria y de Valores (CNBV) y el Instituto Nacional de Estadística y Geografía (INEGI) , https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos] |
 | Archivo | `(https://www.inegi.org.mx/programas/enif/2024/#datos_abiertos)` |
 | Unidad de observación | [Persona ocupada mayor de edad / INEGI y CNBV / ] |
-| N | 13502 observaciones (persona entrevistada) y 9,769 personas ocupadas (N efectivo después de filtro) |
+| N | | N | 13,502 observaciones originales; 9,769 personas adultas ocupadas elegibles; 8,936 observaciones utilizadas en ambos modelos logit. | |
 | Periodo |2024-06-24 a 2024-08-16 Levantamiento y 2025-03-13 Publicación de resultados |
 
 
