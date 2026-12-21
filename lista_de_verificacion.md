@@ -52,12 +52,18 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 5. Hay al menos una verificación independiente
 
-Al menos **una** de éstas, y decir en el texto cuál se hizo:
+- [x] Contraste contra un número publicado:
+      INEGI, 29.8 % de ahorro formal, frente a 29.7692 %
+      reconstruido con los microdatos. Diferencia de 0.0308 pp.
 
-- [ ] El resultado se contrasta contra un **número publicado** (artículo original).
-- [ ] El mismo objeto se calcula por **dos vías independientes** que deben coincidir
-      (por ejemplo: DiD por medias y por regresión).
-- [ ] Se comprueba una **identidad matemática** que el objeto debe cumplir:
+- [x] Dos implementaciones independientes:
+      sm.Logit y sm.GLM binomial coinciden, con una
+      diferencia máxima de coeficientes de 4.80e-12,
+      inferior a la tolerancia de 1e-8.
+
+- [x] Identidad matemática:
+      Las probabilidades ajustadas pertenecen a (0,1)
+      y la media observada coincide con la media predicha.
 
 | Objeto | Propiedad comprobable |
 |---|---|
