@@ -197,8 +197,17 @@ deterministas.
 
 ## Declaración del uso de inteligencia artificial
 
-Se utilizó chatgpt y gémini para escribir código relacionado con la limpieza de los datos y modelado, para la comprobación de dependencia entre los cuadernos, corrección de "bugs" a la hora de ejecutar código y encadenamiento de archivos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
+Se utilizaron ChatGPT y Gemini como herramientas de apoyo para
+la escritura y depuración de código, limpieza de datos, construcción
+de variables, implementación de los modelos econométricos y
+verificación de resultados. 
 
+Los resultados numéricos se obtuvieron mediante la ejecución del
+código sobre los microdatos originales de la ENIF 2024.
+
+La selección de variables, las decisiones metodológicas y la
+interpretación de los resultados son responsabilidad de los
+integrantes del equipo.
 
 
 > Confirmación de que toda referencia bibliográfica fue verificada contra la fuente
@@ -216,4 +225,11 @@ adjunta**.
 
 ## Referencias
 
-> [Sólo las que se consultaron de verdad. Cada una verificada contra la fuente.]
+> - INEGI. (2025). [Encuesta Nacional de Inclusión Financiera 2024](https://www.inegi.org.mx/programas/enif/2024/).
+
+> - INEGI. (2025). [ENIF 2024. Documento conceptual](https://www.inegi.org.mx/contenidos/programas/enif/2024/doc/889463923121.pdf).
+
+> - INEGI. (2025). [ENIF 2024. Cuestionario](https://www.inegi.org.mx/contenidos/programas/enif/2024/doc/enif_2024_cuestionario.pdf).
+
+> - INEGI. (2025). [ENIF 2024. Reporte de resultados](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2025/enif/ENIF2024_RR.pdf).
+
