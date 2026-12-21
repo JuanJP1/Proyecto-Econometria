@@ -21,11 +21,12 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 2. El ambiente está declarado
 
-- [ / ] `requirements.txt` incluye las bibliotecas usadas, con versión exacta. 
-- [ / ] La versión de Python está anotada.
-- [ ] Si hay aleatoriedad, la **semilla está fija y declarada en el texto**, no sólo en
-      el código. Usar `np.random.default_rng(semilla)`, no `np.random.seed()`
-      (ver `Semilla_Y_Reproducibilidad.ipynb`).
+- [x] `requirements.txt` incluye las bibliotecas utilizadas,
+      con sus versiones exactas.
+- [x] La versión de Python está anotada en el README
+      (Python 3.13.18).
+- [x] Semilla aleatoria: no aplica. No se utilizan
+      procedimientos estocásticos.
 
 ## 3. Los datos son los que se cree
 
