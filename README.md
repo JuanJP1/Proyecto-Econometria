@@ -145,12 +145,7 @@ flowchart TD
 
 ## Verificación
 
-> [Cuál de las tres se hizo, y su resultado:
->  - contraste contra un número publicado: [cuál, qué tan cerca quedó]
->  - dos implementaciones independientes que coinciden: [cuáles, a qué tolerancia]
->  - identidad matemática comprobada: [cuál, qué valor dio]
->
-> Este apartado es obligatorio.]
+Se usaron dos verificaciones (dos implementaciones independientes, identidad matemática comprobada), se contrastó sm.Logit vs sm.GLM, este contraste asegura que la estimación de los coeficientes sea numéricamente estable y no dependa del optimizador, con una tolerancia estricta de $10^{-8}$ y logrando la convergencia de coincidencia. Para el caso de la identidad matemática se verificó el acotamiento de probabilidades, la condicion de primer orden sobre la media así como su diferencia, cumpliendo con las identidades y llegando a una diferencia de 0.
 
 ## Cómo reproducir
 
@@ -191,8 +186,7 @@ Los cuadernos de preparación y limpieza no generan archivos intermedios.
 
 ## Declaración del uso de inteligencia artificial
 
-Se utilizó chatgpt, gémini para escribir código relacionado con la limpieza de los datos, para la comprobación de dependencia
-entre los cuadernos, corrección de "bugs" a la hora de ejecutar código y encadenamiento de archivos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
+Se utilizó chatgpt y gémini para escribir código relacionado con la limpieza de los datos y modelado, para la comprobación de dependencia entre los cuadernos, corrección de "bugs" a la hora de ejecutar código y encadenamiento de archivos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
 
 
 
