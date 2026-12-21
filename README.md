@@ -157,8 +157,9 @@ Se usaron dos verificaciones (dos implementaciones independientes, identidad mat
 
 ## Cómo reproducir
 
-El proyecto utiliza Python 3.14.2. Las versiones de las dependencias
-se encuentran especificadas en `requirements.txt`.
+El proyecto fue ejecutado con Python 3.13.18.
+Las versiones exactas de las dependencias utilizadas
+se especifican en `requirements.txt`.
 
 ```bash
 git clone https://github.com/JuanJP1/Proyecto-Econometria.git
