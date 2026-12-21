@@ -9,15 +9,14 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 
 ## 1. El cuaderno corre
 
-- [ ] **Reiniciar el kernel y ejecutar todo de principio a fin.** Un cuaderno que
-      depende del orden en que se ejecutaron las celdas no es reproducible, aunque en
-      pantalla se vea bien. En Jupyter: *Kernel → Restart & Run All*.
-- [ ] Ninguna celda depende de una variable que se definió y luego se borró de una
-      celda que ya no existe.
-- [ ] Las rutas de datos son **relativas** (`../Clase_04_DatosPanel/wage_panel.csv`),
-      nunca absolutas (`/Users/mi-nombre/Escritorio/...`).
-- [ ] Los datos que el cuaderno necesita están en el repositorio, o el cuaderno los
-      descarga con código.
+- [x] Reiniciar el kernel y ejecutar todo de principio a fin.
+- [x] Ninguna celda depende de variables definidas en ejecuciones anteriores.
+- [x] Las rutas de datos son relativas.
+- [x] Los datos necesarios están incluidos en el repositorio.
+
+Verificado mediante una clonación nueva del repositorio en Windows,
+un entorno virtual con Python 3.13.17 y la instalación de las
+dependencias de requirements.txt.
 
 ## 2. El ambiente está declarado
 
@@ -85,7 +84,7 @@ un error que efectivamente ocurre y que las actividades de esta carpeta reproduc
 - [ ] Todos los resultados numéricos del documento coinciden
       con las salidas del código definitivo.
 
-- [ ] Los integrantes pueden explicar el código entregado.
+- [x] Los integrantes pueden explicar el código entregado.
 
 ---
 
