@@ -191,7 +191,9 @@ Los datos originales se encuentran incluidos en `datos/originales/`.
 No es necesario descargarlos ni descomprimirlos manualmente.
 Los cuadernos de preparación y limpieza no generan archivos intermedios.
 
-**Semilla aleatoria:** [número]. **Tiempo de ejecución:** [aproximado].
+**Semilla aleatoria:** No aplica, dado que los procedimientos
+de preparación, limpieza, estimación y verificación son
+deterministas.
 
 ## Declaración del uso de inteligencia artificial
 
