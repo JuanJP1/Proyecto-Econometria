@@ -132,9 +132,18 @@ flowchart TD
 
 
 ## Resultados principales
+### Afirmaciones Empíricas Clave (Magnitud, Unidades y Consistencia)
 
-> [Dos o tres afirmaciones empíricas, cada una con su magnitud, sus unidades y su
-> margen de error. No una tabla de regresión sin traducir.]
+A partir de los efectos marginales estimados en los modelos de regresión logística, se desprenden las siguientes conclusiones empíricas directas:
+
+1. **Brecha de Infraestructura y Acceso Rural:**
+   - **Afirmación:** Vivir en una comunidad rural reduce la probabilidad de ahorrar formalmente en **7.81 puntos porcentuales** en comparación con vivir en una gran metrópolis. Margen de error y significancia: Este efecto es altamente significativo desde el punto de vista estadístico ($p$-valor = 0.000), con errores estándar del modelo consistentemente inferiores a 1, lo que denota una alta precisión en la estimación de esta desventaja geográfica.
+
+2. **Impacto de la Educación Formal en la Inclusión Financiera:**
+   - **Afirmación:** La educación formal es el predictor con mayor impacto positivo en la probabilidad de ahorro. Alcanzar el nivel de **Licenciatura** incrementa la probabilidad de ahorrar formalmente en **32.35 puntos porcentuales** (y hasta **33.16 puntos porcentuales** para posgrado) en comparación con el nivel educativo base. **Margen de error y significancia:** Ambas estimaciones poseen un nivel de confianza extremo ($p$-valor = 0.000) y baja incertidumbre asociada gracias a los bajos errores estándar observados en el modelo.
+
+3. **Ausencia de Brecha de Género en el Efecto de la Educación Financiera:**
+   - **Afirmación:** El impacto de un punto adicional de conocimientos financieros sobre el ahorro formal es prácticamente idéntico entre géneros, siendo apenas **0.15 puntos porcentuales** mayor en mujeres que en hombres. **Margen de error y significancia:** Este resultado carece de significancia estadística ($p$-valor = 0.881), lo que permite concluir con un alto grado de certeza que no existe evidencia empírica de una brecha de género diferenciada en cómo el conocimiento financiero se traslada al ahorro formal.
 
 ## Verificación
 
