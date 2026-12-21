@@ -142,25 +142,48 @@ flowchart TD
 
 ## Cómo reproducir
 
+El proyecto utiliza Python 3.14.2. Las versiones de las dependencias
+se encuentran especificadas en `requirements.txt`.
+
 ```bash
-git clone [url]
-cd [carpeta]
+git clone https://github.com/JuanJP1/Proyecto-Econometria.git
+cd Proyecto-Econometria
 pip install -r requirements.txt
 ```
 
-Después, ejecutar en este orden:
+Después, ejecutar los cuadernos en el siguiente orden, desde la raíz
+del repositorio:
 
-1. `codigo/[cuaderno_1].ipynb` — [qué hace, qué produce]
-2. `codigo/[cuaderno_2].ipynb` — [qué hace, qué produce]
+1. `codigo/01_preparacion_datos.ipynb` — Importa los microdatos
+   originales de la ENIF 2024, selecciona las 39 variables de interés
+   y construye sus tablas de descripción y catálogos. Produce el
+   DataFrame `df` con 13,502 observaciones.
 
-Los cuadros y figuras se escriben en `resultados/`.
+2. `codigo/02_limpieza_datos.ipynb` — Selecciona la población adulta
+   ocupada, construye las variables econométricas y realiza el
+   diagnóstico de datos faltantes. Produce el DataFrame `df_filtro`
+   con 9,769 observaciones e identifica las muestras de casos completos.
+
+Los cuadernos también pueden ejecutarse desde la terminal:
+
+```bash
+ipython -c "%run ./codigo/01_preparacion_datos.ipynb"
+ipython -c "%run ./codigo/02_limpieza_datos.ipynb"
+```
+
+Los datos originales se encuentran incluidos en `datos/originales/`.
+No es necesario descargarlos ni descomprimirlos manualmente.
+Los cuadernos de preparación y limpieza no generan archivos intermedios.
 
 **Semilla aleatoria:** [número]. **Tiempo de ejecución:** [aproximado].
 
 ## Declaración del uso de inteligencia artificial
 
-> [En qué se usó: escribir código, depurar, redactar, buscar referencias, ninguna.
->
+Se utilizó chatgpt para escribir código relacionado con la limpieza de los datos, para la comprobación de dependencia
+entre los cuadernos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
+
+
+
 > Confirmación de que toda referencia bibliográfica fue verificada contra la fuente
 > real, y que ningún resultado numérico proviene de un modelo generativo.]
 
