@@ -166,26 +166,13 @@ git clone https://github.com/JuanJP1/Proyecto-Econometria.git
 cd Proyecto-Econometria
 pip install -r requirements.txt
 ```
+Después, ejecutar los cuadernos en el siguiente orden:
 
-Después, ejecutar los cuadernos en el siguiente orden, desde la raíz
-del repositorio:
-
-1. `codigo/01_preparacion_datos.ipynb` — Importa los microdatos
-   originales de la ENIF 2024, selecciona las 39 variables de interés
-   y construye sus tablas de descripción y catálogos. Produce el
-   DataFrame `df` con 13,502 observaciones.
-
-2. `codigo/02_limpieza_datos.ipynb` — Selecciona la población adulta
-   ocupada, construye las variables econométricas y realiza el
-   diagnóstico de datos faltantes. Produce el DataFrame `df_filtro`
-   con 9,769 observaciones e identifica las muestras de casos completos.
-
-Los cuadernos también pueden ejecutarse desde la terminal:
-
-```bash
-ipython -c "%run ./codigo/01_preparacion_datos.ipynb"
-ipython -c "%run ./codigo/02_limpieza_datos.ipynb"
-```
+1. `codigo/01_preparacion_datos.ipynb` — Importación y selección de variables.
+2. `codigo/02_limpieza_datos.ipynb` — Filtrado y construcción de variables.
+3. `codigo/03_Implementacion_modelo.ipynb` — Estimación de los modelos, efectos marginales y pruebas estadísticas.
+4. `codigo/04_Análisis_de_resultados.ipynb` — Interpretación de los resultados.
+5. `codigo/05_verificacion.ipynb` — Contraste de los microdatos contra las cifras publicadas por el INEGI.
 
 Los datos originales se encuentran incluidos en `datos/originales/`.
 No es necesario descargarlos ni descomprimirlos manualmente.
