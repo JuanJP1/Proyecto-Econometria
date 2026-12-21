@@ -2,7 +2,7 @@
 
 **Econometría I — Facultad de Ciencias, UNAM · Semestre 2027-I**
 
-**Equipo:** Carlos Eduardo Mendoza Naveda, [nombre 2]
+**Equipo:** Carlos Eduardo Mendoza Naveda, Juan Angel Jarquin Pineda 
 
 ---
 
@@ -46,9 +46,21 @@
 
 ## Modelo y estimador
 
-> [La ecuación. Qué estimador y por qué. A qué nivel se agrupan los errores estándar
-> y por qué a ése. Si el modelo es no lineal, qué efecto marginal se reporta —AME o
-> MEM— y por qué.]
+Se implementa una regresión logística binaria de acuerdo a las características que presenta la variable respuesta establecida Y, sólo puede tomar los valores de 0 y 1 de acuerdo a la forma en que es respondida (Si, NO), así como la forma en que se construyen en el documento las variables explicativas, para esto, se implementan dos propuestas de modelos:
+### Modelo principal (con interacción)
+
+```math
+P(Y_i = 1 \mid CF_i, Mujer_i, X_i) = \Lambda\left(\beta_0 + \beta_1 CF_i + \beta_2 Mujer_i + \beta_3(CF_i \times Mujer_i) + \gamma^{\top} X_i\right)
+```
+
+### Modelo secundario (sin interacción)
+
+```math
+P(Y_i = 1 \mid CF_i, Mujer_i, X_i) = \Lambda\left(\beta_0 + \beta_1 CF_i + \beta_2 Mujer_i + \gamma^{\top} X_i\right)
+```
+
+
+Se implementa el uso de errores estandar por conglomerado (clustering), los errores estándar clásicos asumen que todas las observaciones son independientes e idénticamente distribuidas (i.i.d.), en una encuesta compleja de INEGI como la ENIF, eso es falso: primero se sortean áreas geográficas (UPM) y luego se entrevista a varios hogares/personas dentro de esa misma área, las personas que viven en la misma UPM comparten características no observadas generando correlación intraclúster en los residuos. Finalmente se implementa el uso de efectos marginales promedio (AME) pues al ser un modelo Logit los coeficientes $\beta$ están en una escala difícil de interpretar (log-odds), mientras que los AME como la medida principal de magnitud traducen la no linealidad del Logit a puntos porcentuales de probabilidad permitiendo la comparación entre hombres y mujeres.
 
 ## Estrategia de identificación
 
@@ -179,8 +191,8 @@ Los cuadernos de preparación y limpieza no generan archivos intermedios.
 
 ## Declaración del uso de inteligencia artificial
 
-Se utilizó chatgpt para escribir código relacionado con la limpieza de los datos, para la comprobación de dependencia
-entre los cuadernos, corrección de "bugs" a la hora de ejecutar código. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
+Se utilizó chatgpt, gémini para escribir código relacionado con la limpieza de los datos, para la comprobación de dependencia
+entre los cuadernos, corrección de "bugs" a la hora de ejecutar código y encadenamiento de archivos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
 
 
 
@@ -195,7 +207,7 @@ adjunta**.
 | Integrante | Qué hizo |
 |---|---|
 | Carlos Eduardo Mendoza Naveda | Limpieza de datos y construcción de variables, justificación de variables, revisión de modelo |
-| [nombre 2] | [p. ej., limpieza de datos, estimación principal, verificación] |
+| Juan Angel Jarquin Pineda | Implemenentacion de modelos, Análisis de resultados, Verificación |
 | [nombre 3] | |
 
 ## Referencias
