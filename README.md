@@ -180,7 +180,7 @@ Los cuadernos de preparación y limpieza no generan archivos intermedios.
 ## Declaración del uso de inteligencia artificial
 
 Se utilizó chatgpt para escribir código relacionado con la limpieza de los datos, para la comprobación de dependencia
-entre los cuadernos. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
+entre los cuadernos, corrección de "bugs" a la hora de ejecutar código. También para buscar referencias relacionadas a la ENIF 2024 y al tema del proyecto. 
 
 
 
