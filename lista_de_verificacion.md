@@ -38,16 +38,16 @@ dependencias de requirements.txt.
 
 ## 4. El estimador es el que se quería
 
-- [ ] Ninguna variable dummy está incluida junto con todas sus categorías y la
+- [x] Ninguna variable dummy está incluida junto con todas sus categorías y la
       constante. Revisar el **número de condición** de la matriz de regresores: si es
       del orden de 10¹⁶, hay colinealidad perfecta (BUG 01).
-- [ ] Los errores estándar están al **nivel de agrupamiento** correcto, que es el
+- [x] Los errores estándar están al **nivel de agrupamiento** correcto, que es el
       nivel al que se asignó el tratamiento o al que se repite la observación.
-- [ ] Los efectos marginales de un modelo no lineal están **promediados (AME)** si es
+- [x] Los efectos marginales de un modelo no lineal están **promediados (AME)** si es
       eso lo que se reporta, y el texto dice cuál de los dos es (CASO 2).
 - [ ] Los coeficientes de un modelo con dependiente en logaritmos se interpretan con
-      `exp(b) − 1` cuando el regresor es discreto (CASO 4).
-- [ ] No se comparan `R²` entre modelos con **distinta variable dependiente** (CASO 3).
+      `exp(b) − 1` cuando el regresor es discreto (CASO 4). (N.A)
+- [x] No se comparan `R²` entre modelos con **distinta variable dependiente** (CASO 3).
 
 ## 5. Hay al menos una verificación independiente
 
@@ -66,11 +66,11 @@ dependencias de requirements.txt.
 
 ## 6. Los signos y las magnitudes tienen sentido
 
-- [ ] **Antes de estimar** se anotó qué signo espera la teoría para cada coeficiente
+- [x] **Antes de estimar** se anotó qué signo espera la teoría para cada coeficiente
       de interés. Los signos estimados se comparan contra esa lista.
-- [ ] Las magnitudes son plausibles en las unidades de los datos. Una elasticidad de
+- [x] Las magnitudes son plausibles en las unidades de los datos. Una elasticidad de
       47 o una probabilidad de 1.3 son señales de error, no hallazgos.
-- [ ] Si un resultado contradice la literatura, el trabajo lo dice explícitamente y
+- [x] Si un resultado contradice la literatura, el trabajo lo dice explícitamente y
       ofrece una explicación, en lugar de presentarlo sin comentario.
 
 ## 7. El uso de IA está documentado
@@ -81,7 +81,7 @@ dependencias de requirements.txt.
 - [x] Las referencias bibliográficas fueron verificadas
       contra las fuentes originales.
 
-- [ ] Todos los resultados numéricos del documento coinciden
+- [x] Todos los resultados numéricos del documento coinciden
       con las salidas del código definitivo.
 
 - [x] Los integrantes pueden explicar el código entregado.
